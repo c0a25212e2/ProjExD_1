@@ -26,6 +26,8 @@ def main():
         screen.blit(bg_img_flipped, [1600 - x, 0])
         screen.blit(bg_img, [3200 - x, 0])
     
+        move_x = -1
+        move_y = 0
         key_lst = pg.key.get_pressed()
         if key_lst[pg.K_LEFT]:
             move_x = -2
