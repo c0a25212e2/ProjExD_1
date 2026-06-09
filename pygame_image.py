@@ -25,15 +25,18 @@ def main():
         screen.blit(bg_img, [-x, 0])
         screen.blit(bg_img_flipped, [1600 - x, 0])
         screen.blit(bg_img, [3200 - x, 0])
+        move_x = -1
+        move_y = 0
         key_lst = pg.key.get_pressed()
         if key_lst[pg.K_LEFT]:
-            kk_rect.move_ip(-1, 0)
+            move_x = -2
         if key_lst[pg.K_RIGHT]:
-            kk_rect.move_ip(1, 0)
+            move_x = 1
         if key_lst[pg.K_UP]:
-            kk_rect.move_ip(0, -1)
+            move_y = -1
         if key_lst[pg.K_DOWN]:
-            kk_rect.move_ip(0, 1)
+            move_y = 1
+        kk_rect.move_ip(move_x, move_y)
         screen.blit(kk_img, kk_rect)
         pg.display.update()
         tmr += 1        
